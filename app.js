@@ -57,6 +57,8 @@
       const response = await fetch("./data/albums.json", {cache:"no-store"});
       if (!response.ok) throw new Error("Falha ao carregar data/albums.json");
       seedData = await response.json();
+      const seedPages = seedData.albums?.[0]?.pages;
+      if (Array.isArray(seedPages) && seedPages.length) familyGroups.splice(0, familyGroups.length, ...seedPages.map(p => ({...p, short:p.short||p.title})));
       if (!albums.length) albums = Array.isArray(seedData.albums) ? seedData.albums : [];
       if (!cards.length) cards = albums.flatMap(a => Array.isArray(a.cards) ? a.cards.map(c => ({...c, albumId:c.albumId||a.id})) : []);
       renderAlbums();
