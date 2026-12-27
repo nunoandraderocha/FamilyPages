@@ -92,7 +92,14 @@
       <div class="card-topline"><span>FAMILY PAGES</span><span class="card-number">N.º ${String(c.number).padStart(3,"0")}</span></div>
       <div class="card-portrait">${c.photo?`<img loading="lazy" src="${c.photo}" alt="Fotografia de ${esc(c.name)}">`:`<span class="portrait-initial">${esc(initials(c.name))}</span>`}<span class="card-category">${categoryLabel(c.category)}</span></div>
       <div class="card-info"><h3>${esc(c.name)}</h3><div class="card-nickname">${esc(c.nickname||"Membro da família")}</div><div class="card-footer"><span>EDIÇÃO DE FAMÍLIA</span><span class="card-open">VER CROMO ↗</span></div></div></article>`).join("");
-    empty.classList.toggle("visible",visible.length===0);
+    const branchCount = scoped.filter(c => (c.familyGroup||"andrade") === activeGroup).length;
+    const placeholderCount = Math.max(0, 6 - branchCount);
+    if (!query && placeholderCount) {
+      grid.insertAdjacentHTML("beforeend", Array.from({length:placeholderCount}, (_,i) =>
+        `<button class="placeholder-card" type="button" data-add-placeholder aria-label="Adicionar cromo ${i+1}"><span class="placeholder-plus">＋</span><strong>Cromo por preencher</strong><small>ESPAÇO ${String(branchCount+i+1).padStart(2,"0")}</small></button>`
+      ).join(""));
+    }
+    empty.classList.toggle("visible",visible.length===0 && (query || placeholderCount===0));
     if(scoped.length&&visible.length===0){empty.querySelector("h3").textContent="Não encontrámos esse cromo.";empty.querySelector("p").textContent="Experimenta outra pesquisa ou muda o filtro da coleção.";$("addEmpty").style.display="none"}
     else{empty.querySelector("h3").textContent="Esta página ainda está em branco.";empty.querySelector("p").textContent="Está na altura de começar a coleção. Cria o primeiro cromo e dá-lhe uma história.";$("addEmpty").style.display=""}
   }
