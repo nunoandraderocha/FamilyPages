@@ -6,7 +6,7 @@
   const albumDialog = $("albumDialog");
   let cards = loadCards(), albums = loadAlbums();
   let seedData = null;
-  let activeFilter = "all", editingId = null, photoData = "", activeGroup = "all", activeAlbumId = null;
+  let activeFilter = "all", editingId = null, photoData = "", activeGroup = "all", activeAlbumId = null, activePageIndex = 0;
   const familyGroups = [
     {id:"andrade",title:"Avós e filhos dos avós Andrade",short:"Família Andrade",description:"A página central dos avós Andrade e dos seus filhos.",type:"ancestral"},
     {id:"andrade-delgado",title:"Andrade Delgado",short:"Andrade Delgado",description:"O ramo Andrade Delgado.",type:"branch"},
@@ -45,12 +45,11 @@
   function openAlbum(id){
     const album=albums.find(a=>a.id===id);if(!album)return;
     activeAlbumId=id;activeGroup="all";activeFilter="all";
-    $("albumHub").hidden=true;$("familyHub").hidden=false;$("branchPage").hidden=true;$("collection").hidden=true;
+    $("albumHub").hidden=true;$("familyHub").hidden=true;$("branchPage").hidden=false;$("collection").hidden=false;
     $("activeAlbumName").textContent=album.name;
     document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
-    $("searchInput").value="";renderFamilyHub();
-    history.replaceState(null,"","#album="+encodeURIComponent(id));
-    $("familyHub").scrollIntoView({behavior:"smooth",block:"start"});
+    $("searchInput").value="";activePageIndex=0;openFamily(familyGroups[0]?.id);
+    $("branchPage").scrollIntoView({behavior:"smooth",block:"start"});
   }
   async function initialize(){
     try {
@@ -113,12 +112,24 @@
   }
   function openFamily(id){
     const g=familyGroups.find(x=>x.id===id);if(!g)return;
-    activeGroup=id;$("familyHub").hidden=true;$("branchPage").hidden=false;$("collection").hidden=false;
+    activeGroup=id;activePageIndex=Math.max(0,familyGroups.findIndex(x=>x.id===id));$("familyHub").hidden=true;$("branchPage").hidden=false;$("collection").hidden=false;
     $("branchTitle").textContent=g.short;$("branchDescription").textContent=g.description;
     $("branchEyebrow").textContent=g.type==="ancestral"?"AS NOSSAS RAÍZES":g.type==="branch"?"RAMO ANDRADE":"CASAIS E RAMOS RECENTES";
     $("searchInput").value="";activeFilter="all";document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
-    render();history.replaceState(null,"","#album="+encodeURIComponent(activeAlbumId)+"&branch="+encodeURIComponent(id));
-    $("branchPage").scrollIntoView({behavior:"smooth",block:"start"});
+    render();updateBookNavigation();history.replaceState(null,"","#album="+encodeURIComponent(activeAlbumId)+"&branch="+encodeURIComponent(id));
+  }
+  function updateBookNavigation(){
+    const total=familyGroups.length, index=activePageIndex;
+    $("bookPageCount").textContent="PÁGINA "+String(index+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
+    $("bookPageLabel").textContent="FAMILY PAGES · "+String(index+1).padStart(2,"0");
+    $("bookProgress").style.width=((index+1)/total*100)+"%";
+    $("previousPage").disabled=index===0;$("nextPage").disabled=index===total-1;
+  }
+  function turnPage(direction){
+    const next=activePageIndex+direction;if(next<0||next>=familyGroups.length)return;
+    const paper=$("bookPaper");paper.classList.remove("turn-forward","turn-back");
+    void paper.offsetWidth;paper.classList.add(direction>0?"turn-forward":"turn-back");
+    window.setTimeout(()=>{openFamily(familyGroups[next].id);paper.classList.remove("turn-forward","turn-back")},130);
   }
   function openEditor(card=null){
     editingId=card?card.id:null;photoData=card?.photo||"";
@@ -154,7 +165,9 @@
   $("albumForm").addEventListener("submit",e=>{e.preventDefault();createAlbum($("albumName").value)});
   $("backToAlbums").addEventListener("click",showAlbumHub);
   $("familyGrid").addEventListener("click",e=>{const b=e.target.closest("[data-family]");if(b)openFamily(b.dataset.family)});
-  $("backToFamilies").addEventListener("click",()=>{activeGroup="all";$("branchPage").hidden=true;$("collection").hidden=true;$("familyHub").hidden=false;renderFamilyHub();$("familyHub").scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#album="+encodeURIComponent(activeAlbumId))});
+  $("backToFamilies").addEventListener("click",showAlbumHub);
+  $("previousPage").addEventListener("click",()=>turnPage(-1));
+  $("nextPage").addEventListener("click",()=>turnPage(1));
   ["addEmpty"].forEach(id=>$(id).addEventListener("click",()=>openEditor()));
   $("addBranchCard").addEventListener("click",()=>openEditor());
   $("searchInput").addEventListener("input",render);
