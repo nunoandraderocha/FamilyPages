@@ -136,6 +136,7 @@
     $("familyHub").hidden = true;
     $("branchPage").hidden = false;
     $("collectionHeading").hidden = true;
+    $("collection").hidden = false;
     $("branchTitle").textContent = group.short;
     $("branchDescription").textContent = group.description;
     $("branchEyebrow").textContent = group.type === "ancestral" ? "AS NOSSAS RAÍZES" : group.type === "branch" ? "RAMO ANDRADE" : "CASAIS E RAMOS RECENTES";
@@ -147,6 +148,7 @@
     $("familyHub").hidden = false;
     $("branchPage").hidden = true;
     $("collectionHeading").hidden = false;
+    $("collection").hidden = true;
     render();
     $("familyHub").scrollIntoView({behavior:"smooth",block:"start"});
   }
