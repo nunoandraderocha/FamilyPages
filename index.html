@@ -14,7 +14,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Family Pages, início"><span class="brand-mark">F</span><span>family<span class="brand-light">pages</span></span></a>
-    <div class="top-actions"><span class="edition">EDIÇÃO DE FAMÍLIA</span><button class="button button-dark" id="addTop">＋ Novo cromo</button></div>
+    <div class="top-actions"><span class="edition">EDIÇÃO DE FAMÍLIA</span><button class="button button-dark" id="goAlbums">As minhas cadernetas</button></div>
   </header>
 
   <main>
@@ -23,7 +23,7 @@
         <p class="eyebrow"><span class="eyebrow-line"></span> O álbum mais especial</p>
         <h1>As pessoas que<br><em>fazem a nossa história.</em></h1>
         <p class="hero-text">Cada pessoa é única. Cada cromo guarda uma história. Este é o nosso álbum de família — feito de memórias, gargalhadas e personagens inesquecíveis.</p>
-        <button class="button button-accent" id="addHero">Criar o primeiro cromo <span>↗</span></button>
+        <button class="button button-accent" id="openAlbums">Criar ou abrir caderneta <span>↗</span></button>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -34,11 +34,18 @@
       <div class="hero-index"><span>01</span><span class="index-rule"></span><span>ÁLBUM DE FAMÍLIA</span></div>
     </section>
 
-    <section class="family-hub" id="familyHub">
+    <section class="album-hub" id="albumHub">
+      <div class="section-heading"><div><p class="eyebrow">O TEU ESPAÇO DE MEMÓRIAS</p><h2>As nossas <span>cadernetas</span></h2></div><p class="hub-intro">Cada caderneta guarda uma coleção própria, com os seus ramos e cromos.</p></div>
+      <div class="album-actions"><button class="button button-accent" id="createAlbum">＋ Criar caderneta</button></div>
+      <div class="album-grid" id="albumGrid"></div>
+      <p class="storage-note">As cadernetas e fotografias ficam guardadas neste navegador.</p>
+    </section>
+    <section class="family-hub" id="familyHub" hidden>
       <div class="section-heading">
-        <div><p class="eyebrow">ÁRVORE DA FAMÍLIA</p><h2>As nossas <span>famílias</span></h2></div>
+        <div><p class="eyebrow">DENTRO DA CADERNETA</p><h2>Os nossos <span>ramos</span></h2></div>
         <p class="hub-intro">Escolhe um ramo para abrir a sua página e descobrir os seus cromos.</p>
       </div>
+      <div class="family-nav"><button class="back-link" id="backToAlbums">← Todas as cadernetas</button><span class="active-album-name" id="activeAlbumName"></span></div>
       <div class="family-grid" id="familyGrid"></div>
     </section>
     <section class="branch-page" id="branchPage" hidden>
@@ -76,6 +83,14 @@
 
   <footer><span>FAMILYPAGES <span class="footer-dot">●</span> ÁLBUM DE FAMÍLIA</span><span>Feito para guardar o que importa.</span></footer>
 
+  <dialog id="albumDialog" class="dialog album-dialog">
+    <form id="albumForm" class="dialog-panel">
+      <div class="dialog-head"><div><p class="eyebrow">NOVA COLEÇÃO</p><h2>Criar caderneta</h2></div><button type="button" class="icon-button" data-close aria-label="Fechar">×</button></div>
+      <label class="album-name-field">Nome da caderneta<input id="albumName" maxlength="60" placeholder="Ex.: Família Andrade" required></label>
+      <p class="form-hint">Podes criar cadernetas diferentes para organizar coleções independentes.</p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close>Cancelar</button><button type="submit" class="button button-accent">Criar caderneta ↗</button></div>
+    </form>
+  </dialog>
   <dialog id="editorDialog" class="dialog">
     <form id="cardForm" class="dialog-panel">
       <div class="dialog-head"><div><p class="eyebrow">NOVA PÁGINA DO ÁLBUM</p><h2 id="editorTitle">Criar um cromo</h2></div><button type="button" class="icon-button" data-close aria-label="Fechar">×</button></div>
