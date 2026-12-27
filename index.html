@@ -34,6 +34,21 @@
       <div class="hero-index"><span>01</span><span class="index-rule"></span><span>ÁLBUM DE FAMÍLIA</span></div>
     </section>
 
+    <section class="family-hub" id="familyHub">
+      <div class="section-heading">
+        <div><p class="eyebrow">ÁRVORE DA FAMÍLIA</p><h2>As nossas <span>famílias</span></h2></div>
+        <p class="hub-intro">Escolhe um ramo para abrir a sua página e descobrir os seus cromos.</p>
+      </div>
+      <div class="family-grid" id="familyGrid"></div>
+    </section>
+    <section class="branch-page" id="branchPage" hidden>
+      <button class="back-link" id="backToFamilies">← Todas as famílias</button>
+      <div class="section-heading branch-heading">
+        <div><p class="eyebrow" id="branchEyebrow">RAMO DA FAMÍLIA</p><h2 id="branchTitle">Família <span>Andrade</span></h2></div>
+        <button class="button button-accent" id="addBranchCard">＋ Novo cromo</button>
+      </div>
+      <p class="branch-description" id="branchDescription"></p>
+    </section>
     <section class="collection" id="collection">
       <div class="section-heading">
         <div><p class="eyebrow">A NOSSA COLEÇÃO</p><h2>O álbum <span>de cromos</span></h2></div>
@@ -71,7 +86,7 @@
           <button type="button" class="text-button" id="removePhoto">Remover fotografia</button>
         </div>
         <div class="fields">
-          <label>Nome<input id="personName" maxlength="48" placeholder="Como se chama?" required></label>
+          <label>Ramo da família<select id="familyGroup"></select></label>\n          <label>Nome<input id="personName" maxlength="48" placeholder="Como se chama?" required></label>
           <label>Alcunha ou título<input id="nickname" maxlength="48" placeholder="Ex.: O rei das anedotas"></label>
           <div class="field-row"><label>Número do cromo<input id="cardNumber" type="number" min="1" max="9999" placeholder="Automático"></label><label>Categoria<select id="category"><option value="adulto">Adulto</option><option value="crianca">Criança</option><option value="especial">Especial</option></select></label></div>
           <label>Data de nascimento<input id="birthday" type="date"></label>
