@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "albums": [
+    {
+      "id": "familia-andrade",
+      "name": "Caderneta da Família Andrade",
+      "description": "A coleção principal da família Andrade e dos seus ramos.",
+      "createdAt": "2026-12-27",
+      "placeholdersPerPage": 6,
+      "pages": [
+        {
+          "id": "andrade",
+          "title": "Avós e filhos dos avós Andrade",
+          "description": "A página central dos avós Andrade e dos seus filhos.",
+          "type": "ancestral"
+        },
+        {
+          "id": "andrade-delgado",
+          "title": "Andrade Delgado",
+          "description": "O ramo Andrade Delgado.",
+          "type": "branch"
+        },
+        {
+          "id": "andrade-rocha",
+          "title": "Andrade da Rocha",
+          "description": "O ramo Andrade da Rocha.",
+          "type": "branch"
+        },
+        {
+          "id": "pina-bicho-andrade",
+          "title": "Pina Bicho Andrade",
+          "description": "O ramo Pina Bicho Andrade.",
+          "type": "branch"
+        },
+        {
+          "id": "andrade-gaspar",
+          "title": "Andrade Gaspar",
+          "description": "O ramo Andrade Gaspar.",
+          "type": "branch"
+        },
+        {
+          "id": "delgado-varejao",
+          "title": "Delgado Varejão",
+          "description": "Ramo dos casais mais recentes.",
+          "type": "couple"
+        },
+        {
+          "id": "delgado-miranda",
+          "title": "Delgado Miranda",
+          "description": "Ramo dos casais mais recentes.",
+          "type": "couple"
+        },
+        {
+          "id": "silva-andrade",
+          "title": "Silva Andrade",
+          "description": "Ramo dos casais mais recentes.",
+          "type": "couple"
+        },
+        {
+          "id": "janelka",
+          "title": "Janelka",
+          "description": "Página familiar Janelka.",
+          "type": "couple"
+        },
+        {
+          "id": "rita",
+          "title": "Rita",
+          "description": "Página familiar Rita.",
+          "type": "couple"
+        },
+        {
+          "id": "antunes-rocha",
+          "title": "Antunes da Rocha",
+          "description": "Ramo dos casais mais recentes.",
+          "type": "couple"
+        },
+        {
+          "id": "rik",
+          "title": "Rik",
+          "description": "Página familiar Rik.",
+          "type": "couple"
+        },
+        {
+          "id": "tipy",
+          "title": "Tipy",
+          "description": "Página familiar Tipy.",
+          "type": "couple"
+        },
+        {
+          "id": "softy",
+          "title": "Softy",
+          "description": "Página familiar Softy.",
+          "type": "couple"
+        }
+      ],
+      "cards": []
+    }
+  ]
+}
