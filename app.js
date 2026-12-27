@@ -167,6 +167,17 @@
   $("familyGrid").addEventListener("click",e=>{const b=e.target.closest("[data-family]");if(b)openFamily(b.dataset.family)});
   $("backToFamilies").addEventListener("click",showAlbumHub);
   $("previousPage").addEventListener("click",()=>turnPage(-1));
+  let bookTouchStartX = 0;
+  $("bookPaper").addEventListener("touchstart",e=>{bookTouchStartX=e.changedTouches[0].screenX},{passive:true});
+  $("bookPaper").addEventListener("touchend",e=>{
+    const delta=e.changedTouches[0].screenX-bookTouchStartX;
+    if(Math.abs(delta)>55)turnPage(delta<0?1:-1);
+  },{passive:true});
+  document.addEventListener("keydown",e=>{
+    if($("branchPage").hidden||editor.open||detail.open||albumDialog.open)return;
+    if(e.key==="ArrowRight")turnPage(1);
+    if(e.key==="ArrowLeft")turnPage(-1);
+  });
   $("nextPage").addEventListener("click",()=>turnPage(1));
   ["addEmpty"].forEach(id=>$(id).addEventListener("click",()=>openEditor()));
   $("addBranchCard").addEventListener("click",()=>openEditor());
