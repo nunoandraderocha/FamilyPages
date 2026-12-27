@@ -9,6 +9,23 @@
   let activeFilter = "all";
   let editingId = null;
   let photoData = "";
+  let activeGroup = "all";
+  const familyGroups = [
+    {id:"andrade",title:"Avós e filhos dos avós Andrade",short:"Família Andrade",description:"A página central dos avós Andrade e dos seus filhos.",type:"ancestral"},
+    {id:"andrade-delgado",title:"Andrade Delgado",short:"Andrade Delgado",description:"O ramo Andrade Delgado.",type:"branch"},
+    {id:"andrade-rocha",title:"Andrade da Rocha",short:"Andrade da Rocha",description:"O ramo Andrade da Rocha.",type:"branch"},
+    {id:"pina-bicho-andrade",title:"Pina Bicho Andrade",short:"Pina Bicho Andrade",description:"O ramo Pina Bicho Andrade.",type:"branch"},
+    {id:"andrade-gaspar",title:"Andrade Gaspar",short:"Andrade Gaspar",description:"O ramo Andrade Gaspar.",type:"branch"},
+    {id:"delgado-varejao",title:"Delgado Varejão",short:"Delgado Varejão",description:"Ramo dos casais mais recentes.",type:"couple"},
+    {id:"delgado-miranda",title:"Delgado Miranda",short:"Delgado Miranda",description:"Ramo dos casais mais recentes.",type:"couple"},
+    {id:"silva-andrade",title:"Silva Andrade",short:"Silva Andrade",description:"Ramo dos casais mais recentes.",type:"couple"},
+    {id:"janelka",title:"Janelka",short:"Janelka",description:"Página familiar Janelka.",type:"couple"},
+    {id:"rita",title:"Rita",short:"Rita",description:"Página familiar Rita.",type:"couple"},
+    {id:"antunes-rocha",title:"Antunes da Rocha",short:"Antunes da Rocha",description:"Ramo dos casais mais recentes.",type:"couple"},
+    {id:"rik",title:"Rik",short:"Rik",description:"Página familiar Rik.",type:"couple"},
+    {id:"tipy",title:"Tipy",short:"Tipy",description:"Página familiar Tipy.",type:"couple"},
+    {id:"softy",title:"Softy",short:"Softy",description:"Página familiar Softy.",type:"couple"}
+  ];
 
   function loadCards() {
     try {
@@ -37,7 +54,7 @@
   function render() {
     const query = $("searchInput").value.trim().toLocaleLowerCase("pt-PT");
     const visible = cards.filter(card => {
-      const matchesFilter = activeFilter === "all" || card.category === activeFilter;
+      const matchesFilter = (activeFilter === "all" || card.category === activeFilter) && (activeGroup === "all" || (card.familyGroup || "andrade") === activeGroup);
       const matchesQuery = [card.name, card.nickname, card.funFact, card.talent, card.superpower].join(" ").toLocaleLowerCase("pt-PT").includes(query);
       return matchesFilter && matchesQuery;
     }).sort((a,b) => Number(a.number) - Number(b.number));
@@ -63,6 +80,8 @@
     editingId = card ? card.id : null;
     photoData = card?.photo || "";
     $("editorTitle").textContent = card ? "Editar cromo" : "Criar um cromo";
+    $("familyGroup").innerHTML = familyGroups.map(group => `<option value="${group.id}">${escapeHtml(group.short)}</option>`).join("");
+    $("familyGroup").value = card?.familyGroup || (activeGroup === "all" ? "andrade" : activeGroup);
     $("personName").value = card?.name || "";
     $("nickname").value = card?.nickname || "";
     $("cardNumber").value = card?.number || (cards.length ? Math.max(...cards.map(c => Number(c.number) || 0)) + 1 : 1);
@@ -101,11 +120,48 @@
     detail.showModal();
   }
   function closeDialogs() { editor.close(); detail.close(); }
+  function renderFamilyHub() {
+    $("familyGrid").innerHTML = familyGroups.map(group => {
+      const count = cards.filter(card => (card.familyGroup || "andrade") === group.id).length;
+      return `<button class="family-tile ${group.type}" data-family="${group.id}">
+        <span class="family-tile-kicker">${group.type === "ancestral" ? "RAÍZES DA FAMÍLIA" : group.type === "branch" ? "RAMO ANDRADE" : "RAMO RECENTE"}</span>
+        <strong>${escapeHtml(group.short)}</strong><span class="family-tile-bottom"><span>${count} ${count === 1 ? "cromo" : "cromos"}</span><span>ABRIR ↗</span></span>
+      </button>`;
+    }).join("");
+  }
+  function openFamily(groupId) {
+    const group = familyGroups.find(item => item.id === groupId);
+    if (!group) return;
+    activeGroup = groupId;
+    $("familyHub").hidden = true;
+    $("branchPage").hidden = false;
+    $("collectionHeading").hidden = true;
+    $("branchTitle").textContent = group.short;
+    $("branchDescription").textContent = group.description;
+    $("branchEyebrow").textContent = group.type === "ancestral" ? "AS NOSSAS RAÍZES" : group.type === "branch" ? "RAMO ANDRADE" : "CASAIS E RAMOS RECENTES";
+    $("collection").scrollIntoView({behavior:"smooth",block:"start"});
+    render();
+  }
+  function showFamilyHub() {
+    activeGroup = "all";
+    $("familyHub").hidden = false;
+    $("branchPage").hidden = true;
+    $("collectionHeading").hidden = false;
+    render();
+    $("familyHub").scrollIntoView({behavior:"smooth",block:"start"});
+  }
   function addOpeners() {
     ["addTop","addHero","addEmpty"].forEach(id => $(id).addEventListener("click", () => openEditor()));
   }
 
   addOpeners();
+  renderFamilyHub();
+  $("familyGrid").addEventListener("click", event => {
+    const tile = event.target.closest("[data-family]");
+    if (tile) openFamily(tile.dataset.family);
+  });
+  $("backToFamilies").addEventListener("click", showFamilyHub);
+  $("addBranchCard").addEventListener("click", () => openEditor());
   $("searchInput").addEventListener("input", render);
   document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
@@ -140,7 +196,7 @@
       name,
       nickname: $("nickname").value.trim(),
       number: Number($("cardNumber").value) || (cards.length + 1),
-      category: $("category").value,
+      category: $("category").value,\n      familyGroup: $("familyGroup").value,
       birthday: $("birthday").value,
       funFact: $("funFact").value.trim(),
       quote: $("quote").value.trim(),
@@ -151,7 +207,7 @@
     if (editingId) cards = cards.map(c => c.id === editingId ? card : c);
     else cards.push(card);
     if (!saveCards()) return;
-    editor.close(); render();
+    editor.close(); render(); renderFamilyHub();
   });
   document.addEventListener("click", event => {
     if (event.target.closest("[data-close]")) closeDialogs();
@@ -162,7 +218,7 @@
       const card = cards.find(c => c.id === remove.dataset.delete);
       if (card && confirm(`Queres mesmo eliminar o cromo de ${card.name}?`)) {
         cards = cards.filter(c => c.id !== card.id);
-        saveCards(); detail.close(); render();
+        saveCards(); detail.close(); render(); renderFamilyHub();
       }
     }
   });
