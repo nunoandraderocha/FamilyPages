@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe3">
+  <meta name="description" content="O álbum digital dos cromos da nossa família.">
+  <title>Family Pages — Cromos de Família</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Family Pages, início"><span class="brand-mark">F</span><span>family<span class="brand-light">pages</span></span></a>
+    <div class="top-actions"><span class="edition">EDIÇÃO DE FAMÍLIA</span><button class="button button-dark" id="addTop">＋ Novo cromo</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> O álbum mais especial</p>
+        <h1>As pessoas que<br><em>fazem a nossa história.</em></h1>
+        <p class="hero-text">Cada pessoa é única. Cada cromo guarda uma história. Este é o nosso álbum de família — feito de memórias, gargalhadas e personagens inesquecíveis.</p>
+        <button class="button button-accent" id="addHero">Criar o primeiro cromo <span>↗</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-note note-top">EDIÇÃO ESPECIAL <span>★</span></div>
+        <div class="hero-sticker"><span class="sticker-star">✳</span><strong>100%</strong><small>ORIGINAL</small></div>
+        <div class="floating-note note-bottom">FEITO COM ♥ EM FAMÍLIA</div>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-rule"></span><span>ÁLBUM DE FAMÍLIA</span></div>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">A NOSSA COLEÇÃO</p><h2>O álbum <span>de cromos</span></h2></div>
+        <div class="collection-count"><strong id="cardCount">00</strong><span> CROMOS<br>COLECIONADOS</span></div>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Procurar alguém..." aria-label="Procurar cromos"></label>
+        <div class="filters" role="group" aria-label="Filtrar cromos">
+          <button class="filter active" data-filter="all">Todos</button>
+          <button class="filter" data-filter="adulto">Adultos</button>
+          <button class="filter" data-filter="crianca">Crianças</button>
+          <button class="filter" data-filter="especial">Especiais</button>
+        </div>
+      </div>
+      <div class="card-grid" id="cardGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✳</div>
+        <h3>O álbum ainda está em branco.</h3>
+        <p>Está na altura de começar a coleção. Cria o primeiro cromo e dá-lhe uma história.</p>
+        <button class="button button-dark" id="addEmpty">＋ Adicionar primeiro cromo</button>
+      </div>
+    </section>
+    <section class="closing-note"><span class="closing-mark">“</span><p>Não há cromos repetidos<br>quando cada história é única.</p><span class="closing-caption">A NOSSA FAMÍLIA · A NOSSA HISTÓRIA</span></section>
+  </main>
+
+  <footer><span>FAMILYPAGES <span class="footer-dot">●</span> ÁLBUM DE FAMÍLIA</span><span>Feito para guardar o que importa.</span></footer>
+
+  <dialog id="editorDialog" class="dialog">
+    <form id="cardForm" class="dialog-panel">
+      <div class="dialog-head"><div><p class="eyebrow">NOVA PÁGINA DO ÁLBUM</p><h2 id="editorTitle">Criar um cromo</h2></div><button type="button" class="icon-button" data-close aria-label="Fechar">×</button></div>
+      <div class="form-layout">
+        <div class="photo-field">
+          <div class="photo-preview" id="photoPreview"><span>FOTO</span><small>O RETRATO DO CROMO</small></div>
+          <label class="upload-button">＋ Escolher fotografia<input id="photoInput" type="file" accept="image/*" hidden></label>
+          <button type="button" class="text-button" id="removePhoto">Remover fotografia</button>
+        </div>
+        <div class="fields">
+          <label>Nome<input id="personName" maxlength="48" placeholder="Como se chama?" required></label>
+          <label>Alcunha ou título<input id="nickname" maxlength="48" placeholder="Ex.: O rei das anedotas"></label>
+          <div class="field-row"><label>Número do cromo<input id="cardNumber" type="number" min="1" max="9999" placeholder="Automático"></label><label>Categoria<select id="category"><option value="adulto">Adulto</option><option value="crianca">Criança</option><option value="especial">Especial</option></select></label></div>
+          <label>Data de nascimento<input id="birthday" type="date"></label>
+          <label>Uma curiosidade<textarea id="funFact" rows="2" maxlength="180" placeholder="Uma coisa que torna esta pessoa especial..."></textarea></label>
+          <label>Frase típica<textarea id="quote" rows="2" maxlength="120" placeholder="Uma frase que toda a gente reconhece..."></textarea></label>
+          <div class="field-row"><label>Talento<input id="talent" maxlength="32" placeholder="Ex.: Cozinhar"></label><label>Superpoder<input id="superpower" maxlength="32" placeholder="Ex.: Fazer rir"></label></div>
+        </div>
+      </div>
+      <p class="form-hint">As fotografias e os cromos ficam guardados neste navegador neste primeiro protótipo.</p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close>Cancelar</button><button type="submit" class="button button-accent">Guardar cromo <span>↗</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="dialog">
+    <div class="detail-panel" id="detailContent"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
