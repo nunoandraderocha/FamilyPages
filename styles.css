@@ -60,3 +60,33 @@ button{touch-action:manipulation}
 .placeholder-card strong{font:600 17px "Playfair Display",serif}
 .placeholder-card small{font-size:8px;font-weight:800;letter-spacing:1.6px}
 @media(max-width:620px){.placeholder-card{min-height:220px;padding:14px 8px}.placeholder-card strong{font-size:14px}}
+
+/* Caderneta aberta: uma página de cada vez */
+.branch-page{padding:42px clamp(18px,7vw,100px) 72px;background:#e6dece}
+.book-toolbar{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto 12px}
+.book-toolbar .back-link{margin:0}
+.book-page-count{font-size:9px;font-weight:800;letter-spacing:1.6px;color:#77766c}
+.book-navigation{max-width:1080px;margin:0 auto 16px;display:flex;align-items:center;gap:16px}
+.book-arrow{width:42px;height:42px;border:1px solid #c9bead;border-radius:50%;background:#fffdf8;color:#34342d;font:32px/1 "Playfair Display",serif;display:grid;place-items:center;transition:background .2s,transform .2s}
+.book-arrow:not(:disabled):hover{background:#536c57;color:#fff;transform:scale(1.06)}
+.book-arrow:disabled{opacity:.3;cursor:not-allowed}
+.book-progress{height:3px;flex:1;background:#d1c7b7;overflow:hidden}
+.book-progress span{display:block;width:7.14%;height:100%;background:#d96842;transition:width .25s ease}
+.book-paper{max-width:1080px;min-height:580px;margin:0 auto;background:#fffdf8;border:1px solid #ded5c7;padding:clamp(24px,5vw,58px);box-shadow:0 16px 45px #41362620, inset 12px 0 18px #3d33200a;transform-origin:left center;position:relative}
+.book-paper:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,#d5cbb9aa,transparent);pointer-events:none}
+.book-paper .branch-heading{margin-bottom:12px}
+.book-paper .branch-description{padding-bottom:20px;border-bottom:1px solid #e8e0d4}
+.book-page-footer{display:flex;justify-content:space-between;margin-top:30px;padding-top:12px;border-top:1px solid #e8e0d4;font-size:8px;font-weight:800;letter-spacing:1.5px;color:#999183}
+.book-page-footer span:last-child{color:#d96842;font-size:14px}
+.book-paper .collection{padding:34px 0 0;background:transparent}
+.book-paper .collection .section-heading h2{font-size:clamp(25px,3vw,34px)}
+.book-paper .card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.book-paper .card-portrait{height:190px}
+.book-paper .placeholder-card{min-height:270px}
+.book-paper .toolbar{margin-bottom:22px}
+.book-paper.turn-forward{animation:pageForward .28s ease}
+.book-paper.turn-back{animation:pageBack .28s ease}
+@keyframes pageForward{0%{transform:perspective(1200px) rotateY(0);opacity:1}45%{transform:perspective(1200px) rotateY(-7deg);opacity:.65}100%{transform:perspective(1200px) rotateY(0);opacity:1}}
+@keyframes pageBack{0%{transform:perspective(1200px) rotateY(0);opacity:1}45%{transform:perspective(1200px) rotateY(7deg);opacity:.65}100%{transform:perspective(1200px) rotateY(0);opacity:1}}
+@media(max-width:700px){.branch-page{padding:30px 12px 48px}.book-paper{padding:25px 16px;min-height:500px}.book-paper .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.book-paper .card-portrait{height:160px}.book-paper .placeholder-card{min-height:210px}.book-navigation{gap:10px}.book-arrow{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.book-paper.turn-forward,.book-paper.turn-back{animation:none}}
