@@ -53,3 +53,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 button{touch-action:manipulation}
 @media(max-width:760px){.album-hub{padding:48px 18px}.album-grid{grid-template-columns:1fr}.album-tile{min-height:150px;grid-template-columns:100px 1fr}.album-cover{min-height:120px}.album-actions{justify-content:flex-start}.family-nav{align-items:flex-start;flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.placeholder-card{min-height:330px;padding:24px 16px;border:1px dashed #b9ad9b;background:linear-gradient(145deg,#f8f3e9,#e9dfcf);color:#827969;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;transition:transform .2s,border-color .2s,background .2s}
+.placeholder-card:hover{transform:translateY(-4px);border-color:var(--orange);background:#fffaf0}
+.placeholder-plus{width:48px;height:48px;border:1px solid #c8bba7;border-radius:50%;display:grid;place-items:center;font-size:26px;color:var(--orange)}
+.placeholder-card strong{font:600 17px "Playfair Display",serif}
+.placeholder-card small{font-size:8px;font-weight:800;letter-spacing:1.6px}
+@media(max-width:620px){.placeholder-card{min-height:220px;padding:14px 8px}.placeholder-card strong{font-size:14px}}
