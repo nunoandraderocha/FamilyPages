@@ -5,6 +5,7 @@
   const grid = $("cardGrid"), empty = $("emptyState"), editor = $("editorDialog"), detail = $("detailDialog");
   const albumDialog = $("albumDialog");
   let cards = loadCards(), albums = loadAlbums();
+  let seedData = null;
   let activeFilter = "all", editingId = null, photoData = "", activeGroup = "all", activeAlbumId = null;
   const familyGroups = [
     {id:"andrade",title:"Avós e filhos dos avós Andrade",short:"Família Andrade",description:"A página central dos avós Andrade e dos seus filhos.",type:"ancestral"},
@@ -50,6 +51,24 @@
     $("searchInput").value="";renderFamilyHub();
     history.replaceState(null,"","#album="+encodeURIComponent(id));
     $("familyHub").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  async function initialize(){
+    try {
+      const response = await fetch("./data/albums.json", {cache:"no-store"});
+      if (!response.ok) throw new Error("Falha ao carregar data/albums.json");
+      seedData = await response.json();
+      if (!albums.length) albums = Array.isArray(seedData.albums) ? seedData.albums : [];
+      if (!cards.length) cards = albums.flatMap(a => Array.isArray(a.cards) ? a.cards.map(c => ({...c, albumId:c.albumId||a.id})) : []);
+      renderAlbums();
+      const hash = new URLSearchParams(location.hash.slice(1));
+      const albumId = hash.get("album");
+      if (albumId && albums.some(a => a.id === albumId)) { openAlbum(albumId); if (hash.get("branch")) openFamily(hash.get("branch")); }
+      else showAlbumHub();
+    } catch (error) {
+      console.error("FamilyPages: erro ao iniciar", error);
+      $("albumGrid").innerHTML = '<div class="album-empty"><h3>Não foi possível carregar a caderneta.</h3><p>Confirma se o ficheiro data/albums.json existe e atualiza a página.</p></div>';
+      $("albumHub").hidden = false;
+    }
   }
   function renderAlbums(){
     $("albumGrid").innerHTML=albums.map(a=>{
@@ -119,7 +138,7 @@
     albums.push(a);if(!saveAll())return;
     albumDialog.close();renderAlbums();openAlbum(a.id);
   }
-  $("openAlbums").addEventListener("click",()=>{$("albumHub").scrollIntoView({behavior:"smooth",block:"start"})});
+  $("openAlbums").addEventListener("click",showAlbumHub);
   $("goAlbums").addEventListener("click",showAlbumHub);
   $("createAlbum").addEventListener("click",()=>{ $("albumName").value="";albumDialog.showModal();});
   $("albumGrid").addEventListener("click",e=>{const b=e.target.closest("[data-album]");if(b)openAlbum(b.dataset.album);if(e.target.closest("#createFirstAlbum")){$("albumName").value="";albumDialog.showModal()}});
@@ -131,7 +150,7 @@
   $("addBranchCard").addEventListener("click",()=>openEditor());
   $("searchInput").addEventListener("input",render);
   document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
-  grid.addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c)openDetail(c.dataset.id)});
+  grid.addEventListener("click",e=>{ if(e.target.closest("[data-add-placeholder]")){openEditor();return} const c=e.target.closest("[data-id]");if(c)openDetail(c.dataset.id) });
   grid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-id]")){e.preventDefault();openDetail(e.target.dataset.id)}});
   $("photoInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Escolhe um ficheiro de imagem.");return}if(f.size>5*1024*1024){alert("A fotografia deve ter menos de 5 MB.");e.target.value="";return}const reader=new FileReader();reader.onload=()=>{photoData=String(reader.result);updatePhotoPreview()};reader.readAsDataURL(f)});
   $("removePhoto").addEventListener("click",()=>{photoData="";$("photoInput").value="";updatePhotoPreview()});
@@ -147,8 +166,5 @@
     const del=e.target.closest("[data-delete]");if(del){const c=cards.find(x=>x.id===del.dataset.delete);if(c&&confirm(`Queres mesmo eliminar o cromo de ${c.name}?`)){cards=cards.filter(x=>x.id!==c.id);saveAll();detail.close();render();renderFamilyHub();renderAlbums()}}
   });
   [editor,detail,albumDialog].forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
-  renderAlbums();
-  const hash=new URLSearchParams(location.hash.slice(1));const albumFromHash=hash.get("album");
-  if(albumFromHash&&albums.some(a=>a.id===albumFromHash)){openAlbum(albumFromHash);if(hash.get("branch"))openFamily(hash.get("branch"))}
-  else showAlbumHub();
+  initialize();
 })();
