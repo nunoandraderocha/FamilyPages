@@ -23,3 +23,33 @@
 .branch-heading{margin-bottom:10px}
 .branch-description{color:var(--muted);font-size:12px;margin:0}
 @media(max-width:700px){.family-hub,.branch-page{padding:48px 18px}.family-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.family-tile{min-height:145px;padding:15px}.hub-intro{margin-top:14px}.section-heading{align-items:flex-start;gap:15px;flex-direction:column}}
+
+/* Cadernetas: navegação principal */
+.album-hub{padding:68px clamp(22px,8vw,120px) 78px;background:#eee7da;min-height:320px}
+.album-hub[hidden]{display:none}
+.album-actions{display:flex;justify-content:flex-end;margin:-8px 0 24px}
+.album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.album-tile{display:grid;grid-template-columns:112px 1fr;grid-template-rows:1fr auto;gap:12px 16px;text-align:left;padding:14px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;min-height:170px;transition:transform .2s,box-shadow .2s}
+.album-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.album-cover{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:140px;background:var(--green);color:white;box-shadow:inset 5px 0 #344b39}
+.album-cover-mark{display:grid;place-items:center;width:54px;height:54px;border:1px solid #ffffff99;border-radius:50%;font:700 34px "Playfair Display",serif}
+.album-cover small{font-size:8px;letter-spacing:1.5px}
+.album-tile-info{align-self:end;display:grid;gap:7px;min-width:0}
+.album-tile-info strong{font:700 22px "Playfair Display",serif;overflow-wrap:anywhere}
+.album-tile-info small,.storage-note{font-size:11px;color:var(--muted)}
+.album-open{align-self:end;justify-self:start;color:var(--orange-dark);font-size:10px;font-weight:800;letter-spacing:1px}
+.storage-note{margin:20px 0 0}
+.album-grid.is-empty{display:block}
+.album-empty{text-align:center;padding:35px 20px;background:#fffdf8;border:1px dashed var(--line)}
+.album-empty h3{font:700 24px "Playfair Display",serif;margin:8px 0}
+.album-empty p{font-size:12px;color:var(--muted);margin-bottom:18px}
+.album-name-field{display:grid;gap:8px;font-size:12px;font-weight:700}
+.album-name-field input{padding:13px;border:1px solid var(--line);background:#fffdf8;font-size:16px}
+.family-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.family-nav .back-link{margin:0}
+.active-album-name{font:italic 16px "Playfair Display",serif;color:var(--orange-dark)}
+.family-hub[hidden],.branch-page[hidden],.collection[hidden]{display:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b94f30;outline-offset:3px}
+button{touch-action:manipulation}
+@media(max-width:760px){.album-hub{padding:48px 18px}.album-grid{grid-template-columns:1fr}.album-tile{min-height:150px;grid-template-columns:100px 1fr}.album-cover{min-height:120px}.album-actions{justify-content:flex-start}.family-nav{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
