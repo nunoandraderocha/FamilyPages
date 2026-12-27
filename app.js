@@ -127,8 +127,8 @@
   $("backToAlbums").addEventListener("click",showAlbumHub);
   $("familyGrid").addEventListener("click",e=>{const b=e.target.closest("[data-family]");if(b)openFamily(b.dataset.family)});
   $("backToFamilies").addEventListener("click",()=>{activeGroup="all";$("branchPage").hidden=true;$("collection").hidden=true;$("familyHub").hidden=false;renderFamilyHub();$("familyHub").scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#album="+encodeURIComponent(activeAlbumId))});
+  ["addEmpty"].forEach(id=>$(id).addEventListener("click",()=>openEditor()));
   $("addBranchCard").addEventListener("click",()=>openEditor());
-  ["addBranchCard","addEmpty"].forEach(id=>$(id).addEventListener("click",()=>openEditor()));
   $("searchInput").addEventListener("input",render);
   document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
   grid.addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c)openDetail(c.dataset.id)});
