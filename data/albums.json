@@ -12,85 +12,99 @@
           "id": "andrade",
           "title": "Avós e filhos dos avós Andrade",
           "description": "A página central dos avós Andrade e dos seus filhos.",
-          "type": "ancestral"
+          "type": "ancestral",
+          "short": "Família Andrade"
         },
         {
           "id": "andrade-delgado",
           "title": "Andrade Delgado",
           "description": "O ramo Andrade Delgado.",
-          "type": "branch"
+          "type": "branch",
+          "short": "Andrade Delgado"
         },
         {
           "id": "andrade-rocha",
           "title": "Andrade da Rocha",
           "description": "O ramo Andrade da Rocha.",
-          "type": "branch"
+          "type": "branch",
+          "short": "Andrade da Rocha"
         },
         {
           "id": "pina-bicho-andrade",
           "title": "Pina Bicho Andrade",
           "description": "O ramo Pina Bicho Andrade.",
-          "type": "branch"
+          "type": "branch",
+          "short": "Pina Bicho Andrade"
         },
         {
           "id": "andrade-gaspar",
           "title": "Andrade Gaspar",
           "description": "O ramo Andrade Gaspar.",
-          "type": "branch"
+          "type": "branch",
+          "short": "Andrade Gaspar"
         },
         {
           "id": "delgado-varejao",
           "title": "Delgado Varejão",
           "description": "Ramo dos casais mais recentes.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Delgado Varejão"
         },
         {
           "id": "delgado-miranda",
           "title": "Delgado Miranda",
           "description": "Ramo dos casais mais recentes.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Delgado Miranda"
         },
         {
           "id": "silva-andrade",
           "title": "Silva Andrade",
           "description": "Ramo dos casais mais recentes.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Silva Andrade"
         },
         {
           "id": "janelka",
           "title": "Janelka",
           "description": "Página familiar Janelka.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Janelka"
         },
         {
           "id": "rita",
           "title": "Rita",
           "description": "Página familiar Rita.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Rita"
         },
         {
           "id": "antunes-rocha",
           "title": "Antunes da Rocha",
           "description": "Ramo dos casais mais recentes.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Antunes da Rocha"
         },
         {
           "id": "rik",
           "title": "Rik",
           "description": "Página familiar Rik.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Rik"
         },
         {
           "id": "tipy",
           "title": "Tipy",
           "description": "Página familiar Tipy.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Tipy"
         },
         {
           "id": "softy",
           "title": "Softy",
           "description": "Página familiar Softy.",
-          "type": "couple"
+          "type": "couple",
+          "short": "Softy"
         }
       ],
       "cards": []
