@@ -125,11 +125,20 @@
     $("bookProgress").style.width=((index+1)/total*100)+"%";
     $("previousPage").disabled=index===0;$("nextPage").disabled=index===total-1;
   }
+  let pageTurning = false;
   function turnPage(direction){
-    const next=activePageIndex+direction;if(next<0||next>=familyGroups.length)return;
-    const paper=$("bookPaper");paper.classList.remove("turn-forward","turn-back");
-    void paper.offsetWidth;paper.classList.add(direction>0?"turn-forward":"turn-back");
-    window.setTimeout(()=>{openFamily(familyGroups[next].id);paper.classList.remove("turn-forward","turn-back")},130);
+    const next=activePageIndex+direction;
+    if(pageTurning||next<0||next>=familyGroups.length)return;
+    pageTurning=true;
+    const paper=$("bookPaper");
+    paper.classList.remove("turn-forward","turn-back");
+    void paper.offsetWidth;
+    paper.classList.add(direction>0?"turn-forward":"turn-back");
+    window.setTimeout(()=>{
+      openFamily(familyGroups[next].id);
+      paper.classList.remove("turn-forward","turn-back");
+      pageTurning=false;
+    },360);
   }
   function openEditor(card=null){
     editingId=card?card.id:null;photoData=card?.photo||"";
@@ -179,6 +188,11 @@
     if(e.key==="ArrowLeft")turnPage(-1);
   });
   $("nextPage").addEventListener("click",()=>turnPage(1));
+  $("bookSpread").addEventListener("wheel",e=>{
+    if(Math.abs(e.deltaY)<18)return;
+    e.preventDefault();
+    turnPage(e.deltaY>0?1:-1);
+  },{passive:false});
   ["addEmpty"].forEach(id=>$(id).addEventListener("click",()=>openEditor()));
   $("addBranchCard").addEventListener("click",()=>openEditor());
   $("searchInput").addEventListener("input",render);
