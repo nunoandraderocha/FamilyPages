@@ -90,3 +90,36 @@ button{touch-action:manipulation}
 @keyframes pageBack{0%{transform:perspective(1200px) rotateY(0);opacity:1}45%{transform:perspective(1200px) rotateY(7deg);opacity:.65}100%{transform:perspective(1200px) rotateY(0);opacity:1}}
 @media(max-width:700px){.branch-page{padding:30px 12px 48px}.book-paper{padding:25px 16px;min-height:500px}.book-paper .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.book-paper .card-portrait{height:160px}.book-paper .placeholder-card{min-height:210px}.book-navigation{gap:10px}.book-arrow{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.book-paper.turn-forward,.book-paper.turn-back{animation:none}}
+
+
+/* Livro aberto inspirado no FlipBook */
+.branch-page{background:radial-gradient(ellipse at 50% 15%,#f0e9dc 0,#ded4c2 75%);padding-top:34px}
+.book-toolbar,.book-navigation{max-width:1180px}
+.book-spread{--book-gutter:clamp(18px,3vw,42px);position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.55fr);max-width:1180px;min-height:660px;margin:0 auto;padding-left:var(--book-gutter);perspective:2200px;filter:drop-shadow(0 22px 24px #3a30202b)}
+.book-left-page,.book-paper{min-width:0;min-height:660px;background:#fffdf7;position:relative}
+.book-left-page{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vw,54px);border:1px solid #e1d8c9;border-right:0;border-radius:7px 0 0 7px;background:linear-gradient(90deg,#fffdf8 0%,#fbf7ed 92%,#e9e0d1 100%);color:#4d493e}
+.book-left-ornament{font-size:52px;color:#d96842;margin-bottom:32px}
+.book-left-kicker{font-size:8px;font-weight:800;letter-spacing:1.6px;color:#858071;line-height:1.8}
+.book-left-rule{height:1px;width:42px;background:#d96842;margin:18px 0 25px}
+.book-left-page h2{font:700 clamp(27px,3.3vw,43px)/1.12 'Playfair Display',serif;letter-spacing:-1px;margin:0 0 18px}
+.book-left-page h2 em{color:#d96842;font-weight:600}
+.book-left-copy{font:13px/1.9 'Playfair Display',serif;color:#777064;max-width:220px}
+.book-left-bottom{position:absolute;bottom:25px;left:clamp(22px,4vw,54px);right:clamp(22px,4vw,54px);display:flex;justify-content:space-between;border-top:1px solid #e8e0d4;padding-top:12px;font-size:8px;font-weight:800;letter-spacing:1.4px;color:#999183}
+.book-paper{border:1px solid #e1d8c9;border-left:0;border-radius:0 7px 7px 0;padding:clamp(22px,4vw,48px);transform-origin:left center;backface-visibility:hidden;box-shadow:inset 16px 0 20px -22px #40332199;transition:transform .68s cubic-bezier(.2,.72,.2,1),filter .68s}
+.book-paper:before{width:1px;left:0;background:#d9cfbd;box-shadow:5px 0 12px #453a2812}
+.book-paper.turn-forward{transform:rotateY(-165deg);filter:brightness(.88)}
+.book-paper.turn-back{transform:rotateY(165deg);filter:brightness(.88)}
+.book-paper .collection{padding-top:25px}
+.book-paper .collection>.section-heading{margin-bottom:20px}
+.book-paper .card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.book-paper .card-portrait{height:clamp(120px,14vw,175px)}
+.book-paper .placeholder-card{min-height:220px}
+.book-paper .trading-card{padding:7px 7px 10px}
+.book-paper .card-info h3{font-size:clamp(15px,1.6vw,20px)}
+.book-paper .card-footer{font-size:7px}
+.book-paper .toolbar{padding:10px 0;margin-bottom:16px}
+.book-paper .filter{padding:7px 10px}
+.book-paper .book-page-footer{margin-top:22px}
+@media(max-width:760px){.branch-page{padding:24px 10px 44px}.book-spread{grid-template-columns:minmax(105px,.62fr) minmax(0,1fr);--book-gutter:8px;min-height:590px}.book-left-page,.book-paper{min-height:590px}.book-left-page{padding:15px 11px}.book-left-ornament{font-size:34px;margin-bottom:18px}.book-left-kicker{font-size:6px;letter-spacing:1px}.book-left-rule{margin:12px 0 16px}.book-left-page h2{font-size:clamp(19px,5vw,29px)}.book-left-copy{font-size:10px;line-height:1.6}.book-left-bottom{left:11px;right:11px;bottom:14px;font-size:6px;letter-spacing:.7px}.book-paper{padding:18px 11px}.book-paper .section-heading h2{font-size:22px}.book-paper .collection .section-heading h2{font-size:20px}.book-paper .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.book-paper .card-portrait{height:105px}.book-paper .placeholder-card{min-height:145px;padding:8px 4px;gap:7px}.book-paper .placeholder-card strong{font-size:11px}.book-paper .card-info{padding:8px 2px 0}.book-paper .card-info h3{font-size:14px}.book-paper .card-nickname{font-size:8px}.book-paper .card-footer{font-size:6px;letter-spacing:.4px}.book-paper .toolbar{align-items:flex-start;flex-direction:column;gap:8px}.book-paper .filters{gap:2px}.book-paper .filter{font-size:8px;padding:6px 7px}.book-page-count{font-size:8px}}
+@media(max-width:390px){.book-spread{grid-template-columns:95px minmax(0,1fr)}.book-paper .card-portrait{height:88px}.book-paper .placeholder-card{min-height:125px}.book-paper .section-heading{gap:8px}.book-paper #addBranchCard{font-size:9px;padding:9px}}
+@media(prefers-reduced-motion:reduce){.book-paper{transition:none}}
